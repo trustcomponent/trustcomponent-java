@@ -3,8 +3,8 @@ package com.trustcomponent.sdk.generated.modules;
 
 public final class SdkVersion {
 
-    public static final String SDK = "0.0.1-beta.2";
-    public static final String API = "0.0.1-beta.2";
+    public static final String SDK = "0.0.1-beta.3";
+    public static final String API = "0.0.1-beta.3";
 
     private SdkVersion() {
     }

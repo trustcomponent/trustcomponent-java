@@ -2,7 +2,7 @@
 
 TrustComponent API
 
-- API version: 0.0.1-beta.2
+- API version: 0.0.1-beta.3
 
 - Generator version: 7.24.0
 
@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>org.openapitools</groupId>
   <artifactId>openapi-java-client</artifactId>
-  <version>0.0.1-beta.2</version>
+  <version>0.0.1-beta.3</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "org.openapitools:openapi-java-client:0.0.1-beta.2"
+compile "org.openapitools:openapi-java-client:0.0.1-beta.3"
 ```
 
 ### Others
@@ -65,7 +65,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/openapi-java-client-0.0.1-beta.2.jar`
+- `target/openapi-java-client-0.0.1-beta.3.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -119,24 +119,30 @@ Class | Method | HTTP request | Description
 *AnalyticsWebsitesApi* | [**getWebsiteStatsOverviewWithHttpInfo**](docs/AnalyticsWebsitesApi.md#getWebsiteStatsOverviewWithHttpInfo) | **GET** /analytics/v1/websites/{websiteId}/stats/overview | Returns the key figures of a website for a time range and the period before it
 *AnalyticsWebsitesApi* | [**getWebsiteStatsTimeseries**](docs/AnalyticsWebsitesApi.md#getWebsiteStatsTimeseries) | **GET** /analytics/v1/websites/{websiteId}/stats/timeseries | Returns the key figures of a website per hour or per day
 *AnalyticsWebsitesApi* | [**getWebsiteStatsTimeseriesWithHttpInfo**](docs/AnalyticsWebsitesApi.md#getWebsiteStatsTimeseriesWithHttpInfo) | **GET** /analytics/v1/websites/{websiteId}/stats/timeseries | Returns the key figures of a website per hour or per day
-*AnalyticsWebsitesApi* | [**getWebsites**](docs/AnalyticsWebsitesApi.md#getWebsites) | **GET** /analytics/v1/websites | Lists the websites of the subscription of the API key
-*AnalyticsWebsitesApi* | [**getWebsitesWithHttpInfo**](docs/AnalyticsWebsitesApi.md#getWebsitesWithHttpInfo) | **GET** /analytics/v1/websites | Lists the websites of the subscription of the API key
-*CaptchaVerificationsApi* | [**getResult**](docs/CaptchaVerificationsApi.md#getResult) | **GET** /captcha/v2/verifications/{verificationId}/results | Returns the result of a verification
-*CaptchaVerificationsApi* | [**getResultWithHttpInfo**](docs/CaptchaVerificationsApi.md#getResultWithHttpInfo) | **GET** /captcha/v2/verifications/{verificationId}/results | Returns the result of a verification
+*AnalyticsWebsitesApi* | [**getWebsites**](docs/AnalyticsWebsitesApi.md#getWebsites) | **GET** /analytics/v2/projects/{projectId}/websites | Lists the websites of a project
+*AnalyticsWebsitesApi* | [**getWebsitesWithHttpInfo**](docs/AnalyticsWebsitesApi.md#getWebsitesWithHttpInfo) | **GET** /analytics/v2/projects/{projectId}/websites | Lists the websites of a project
+*CaptchaVerificationsApi* | [**getResult**](docs/CaptchaVerificationsApi.md#getResult) | **GET** /captcha/v3/verifications/{verificationId}/results | Returns the result of a verification
+*CaptchaVerificationsApi* | [**getResultWithHttpInfo**](docs/CaptchaVerificationsApi.md#getResultWithHttpInfo) | **GET** /captcha/v3/verifications/{verificationId}/results | Returns the result of a verification
 *MonitoringHeartbeatsApi* | [**pingHeartbeat**](docs/MonitoringHeartbeatsApi.md#pingHeartbeat) | **POST** /monitoring/v1/heartbeats/{serviceId}/{monitorId} | Registers a heartbeat ping of a heartbeat monitor
 *MonitoringHeartbeatsApi* | [**pingHeartbeatWithHttpInfo**](docs/MonitoringHeartbeatsApi.md#pingHeartbeatWithHttpInfo) | **POST** /monitoring/v1/heartbeats/{serviceId}/{monitorId} | Registers a heartbeat ping of a heartbeat monitor
 *PlatformEventsApi* | [**getEvents**](docs/PlatformEventsApi.md#getEvents) | **GET** /platform/v1/events | Returns the audit log events of a time range
 *PlatformEventsApi* | [**getEventsWithHttpInfo**](docs/PlatformEventsApi.md#getEventsWithHttpInfo) | **GET** /platform/v1/events | Returns the audit log events of a time range
-*TaxValidationSchedulesApi* | [**createSchedule**](docs/TaxValidationSchedulesApi.md#createSchedule) | **POST** /taxvalidation/v1/schedules | Creates a recurring validation schedule via API key (countryCode + rawValue; TaxIdentifier derived server-side)
-*TaxValidationSchedulesApi* | [**createScheduleWithHttpInfo**](docs/TaxValidationSchedulesApi.md#createScheduleWithHttpInfo) | **POST** /taxvalidation/v1/schedules | Creates a recurring validation schedule via API key (countryCode + rawValue; TaxIdentifier derived server-side)
+*PlatformEventsApi* | [**getEventsOfAgency**](docs/PlatformEventsApi.md#getEventsOfAgency) | **GET** /platform/v1/agencies/{agencyId}/events | Returns the audit log events of an agency
+*PlatformEventsApi* | [**getEventsOfAgencyWithHttpInfo**](docs/PlatformEventsApi.md#getEventsOfAgencyWithHttpInfo) | **GET** /platform/v1/agencies/{agencyId}/events | Returns the audit log events of an agency
+*PlatformEventsApi* | [**getEventsOfProject**](docs/PlatformEventsApi.md#getEventsOfProject) | **GET** /platform/v1/projects/{projectId}/events | Returns the audit log events of a project
+*PlatformEventsApi* | [**getEventsOfProjectWithHttpInfo**](docs/PlatformEventsApi.md#getEventsOfProjectWithHttpInfo) | **GET** /platform/v1/projects/{projectId}/events | Returns the audit log events of a project
+*PlatformProjectsApi* | [**getProjects**](docs/PlatformProjectsApi.md#getProjects) | **GET** /platform/v1/projects | Lists the projects the API key reaches
+*PlatformProjectsApi* | [**getProjectsWithHttpInfo**](docs/PlatformProjectsApi.md#getProjectsWithHttpInfo) | **GET** /platform/v1/projects | Lists the projects the API key reaches
+*TaxValidationSchedulesApi* | [**createSchedule**](docs/TaxValidationSchedulesApi.md#createSchedule) | **POST** /taxvalidation/v2/projects/{projectId}/schedules | Creates a recurring validation schedule for a project
+*TaxValidationSchedulesApi* | [**createScheduleWithHttpInfo**](docs/TaxValidationSchedulesApi.md#createScheduleWithHttpInfo) | **POST** /taxvalidation/v2/projects/{projectId}/schedules | Creates a recurring validation schedule for a project
 *TaxValidationSchedulesApi* | [**deleteSchedule**](docs/TaxValidationSchedulesApi.md#deleteSchedule) | **DELETE** /taxvalidation/v1/schedules/{scheduleId} | Stops and removes a recurring validation schedule
 *TaxValidationSchedulesApi* | [**deleteScheduleWithHttpInfo**](docs/TaxValidationSchedulesApi.md#deleteScheduleWithHttpInfo) | **DELETE** /taxvalidation/v1/schedules/{scheduleId} | Stops and removes a recurring validation schedule
 *TaxValidationValidationResultsApi* | [**getValidationResult**](docs/TaxValidationValidationResultsApi.md#getValidationResult) | **GET** /taxvalidation/v1/validation-results/{validationResultId} | Returns a single validation result (e.g. the one referenced in a webhook notification)
 *TaxValidationValidationResultsApi* | [**getValidationResultWithHttpInfo**](docs/TaxValidationValidationResultsApi.md#getValidationResultWithHttpInfo) | **GET** /taxvalidation/v1/validation-results/{validationResultId} | Returns a single validation result (e.g. the one referenced in a webhook notification)
-*TaxValidationValidationsApi* | [**createValidation**](docs/TaxValidationValidationsApi.md#createValidation) | **POST** /taxvalidation/v1/validations | Submits a validation request via API key (programmatic integration)
-*TaxValidationValidationsApi* | [**createValidationWithHttpInfo**](docs/TaxValidationValidationsApi.md#createValidationWithHttpInfo) | **POST** /taxvalidation/v1/validations | Submits a validation request via API key (programmatic integration)
-*TaxValidationValidationsApi* | [**createValidationBatch**](docs/TaxValidationValidationsApi.md#createValidationBatch) | **POST** /taxvalidation/v1/validations/batch | Submits multiple validation requests in one call via API key
-*TaxValidationValidationsApi* | [**createValidationBatchWithHttpInfo**](docs/TaxValidationValidationsApi.md#createValidationBatchWithHttpInfo) | **POST** /taxvalidation/v1/validations/batch | Submits multiple validation requests in one call via API key
+*TaxValidationValidationsApi* | [**createValidation**](docs/TaxValidationValidationsApi.md#createValidation) | **POST** /taxvalidation/v2/projects/{projectId}/validations | Validates a tax identifier for a project
+*TaxValidationValidationsApi* | [**createValidationWithHttpInfo**](docs/TaxValidationValidationsApi.md#createValidationWithHttpInfo) | **POST** /taxvalidation/v2/projects/{projectId}/validations | Validates a tax identifier for a project
+*TaxValidationValidationsApi* | [**createValidationBatch**](docs/TaxValidationValidationsApi.md#createValidationBatch) | **POST** /taxvalidation/v2/projects/{projectId}/validations/batch | Submits multiple validation requests for a project in one call
+*TaxValidationValidationsApi* | [**createValidationBatchWithHttpInfo**](docs/TaxValidationValidationsApi.md#createValidationBatchWithHttpInfo) | **POST** /taxvalidation/v2/projects/{projectId}/validations/batch | Submits multiple validation requests for a project in one call
 
 
 ## Documentation for Models
@@ -182,6 +188,10 @@ Class | Method | HTTP request | Description
  - [PlatformEventRef](docs/PlatformEventRef.md)
  - [PlatformEventSourceEnum](docs/PlatformEventSourceEnum.md)
  - [PlatformEventsPage](docs/PlatformEventsPage.md)
+ - [PlatformProject](docs/PlatformProject.md)
+ - [PlatformProjectModuleEnum](docs/PlatformProjectModuleEnum.md)
+ - [PlatformProjectRoleEnum](docs/PlatformProjectRoleEnum.md)
+ - [PlatformProjectsPage](docs/PlatformProjectsPage.md)
  - [TaxValidationMatchStatusEnum](docs/TaxValidationMatchStatusEnum.md)
  - [TaxValidationProviderEnum](docs/TaxValidationProviderEnum.md)
  - [TaxValidationProviderStatusEnum](docs/TaxValidationProviderStatusEnum.md)

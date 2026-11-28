@@ -27,17 +27,18 @@ CaptchaVerificationResult result = tc.captcha().getVerificationResult(request.ge
 if (Boolean.TRUE.equals(result.getVerificationPassed())) { /* … */ }
 ```
 
-Create the API key (`ak_…`) in the dashboard under the project's API keys. The key decides which modules the client can use.
+Create the API key (`ak_…`) in the dashboard under the project's API keys, or under the agency's API keys to reach its client projects. The key decides which projects and modules the client can use.
 
 ## Every module
 
 The client is `module → resource → operation`, with the same names in every language:
 
 ```java
-tc.analytics().websites().getWebsites(null, null);
-tc.taxValidation().validations().createValidation(new TaxValidationValidationCreateParams().countryCode("DE").rawValue("DE811569869"));
+UUID projectId = tc.platform().projects().getProjects(null, null).getContent().get(0).getId();
+tc.analytics().websites().getWebsites(projectId, null, null);
+tc.taxValidation().validations().createValidation(projectId, new TaxValidationValidationCreateParams().countryCode("DE").rawValue("DE811569869"));
 tc.monitoring().heartbeats().pingHeartbeat(serviceId, monitorId);
-tc.platform().events().getEvents(null, null, null, null, null);
+tc.platform().events().getEventsOfProject(projectId, null, null, null, null, null);
 ```
 
 The full reference of every operation is at https://docs.trustcomponent.com.
@@ -59,7 +60,7 @@ Every request names the SDK in `User-Agent` and `TrustComponent-Sdk`, together w
 ## Errors
 
 Every error is the unchecked `com.trustcomponent.sdk.exception.TrustComponentException` carrying the HTTP status and the stable `code` of the API:
-`InvalidRequestException`, `AuthenticationException`, `PermissionException`, `PlanLimitException`, `NotFoundException`, `ConflictException`, `GoneException`, `RateLimitException`, `ServerException`, `ConnectionException`, `OperationRetiredException`, `VerificationTokenInvalidException`.
+`InvalidRequestException`, `AuthenticationException`, `PermissionException`, `PlanLimitException`, `LockedException`, `NotFoundException`, `ConflictException`, `GoneException`, `RateLimitException`, `ServerException`, `ConnectionException`, `OperationRetiredException`, `VerificationTokenInvalidException`.
 
 ```java
 try {

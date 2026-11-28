@@ -39,7 +39,8 @@ public class TrustComponentException extends RuntimeException {
             case 402: return new PlanLimitException(message, status, code, detail);
             case 403: return new PermissionException(message, status, code, detail);
             case 404: return new NotFoundException(message, status, code, detail);
-            case 409: case 412: case 423: return new ConflictException(message, status, code, detail);
+            case 409: case 412: return new ConflictException(message, status, code, detail);
+            case 423: return new LockedException(message, status, code, detail);
             case 410: return new GoneException(message, status, code, detail);
             case 429: return new RateLimitException(message, status, code, detail, retryAfterSeconds);
             default: return status >= 500 ? new ServerException(message, status, code, detail) : new TrustComponentException(message, status, code, detail, null);

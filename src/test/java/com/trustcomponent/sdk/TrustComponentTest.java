@@ -3,6 +3,7 @@ package com.trustcomponent.sdk;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import com.trustcomponent.sdk.exception.ConflictException;
+import com.trustcomponent.sdk.exception.LockedException;
 import com.trustcomponent.sdk.exception.NotFoundException;
 import com.trustcomponent.sdk.exception.OperationRetiredException;
 import com.trustcomponent.sdk.exception.RateLimitException;
@@ -77,7 +78,7 @@ class TrustComponentTest {
 
         assertEquals(true, result.getVerificationPassed());
         HttpExchange request = requests.get(0);
-        assertEquals("/captcha/v2/verifications/" + ID + "/results", request.getRequestURI().getPath());
+        assertEquals("/captcha/v3/verifications/" + ID + "/results", request.getRequestURI().getPath());
         assertEquals("clientFailover=true", request.getRequestURI().getQuery());
         assertEquals("Bearer ak_test", request.getRequestHeaders().getFirst("Authorization"));
         assertTrue(request.getRequestHeaders().getFirst("User-Agent").startsWith("trustcomponent-java/"));
@@ -111,6 +112,13 @@ class TrustComponentTest {
         TrustComponent tc = client(problem(404, "validation_result_not_found"));
         NotFoundException e = assertThrows(NotFoundException.class, () -> tc.taxValidation().validationResults().getValidationResult(UUID.fromString(ID)));
         assertEquals("validation_result_not_found", e.getCode());
+    }
+
+    @Test
+    void aProjectLockedByTrustComponentIsItsOwnException() throws Exception {
+        TrustComponent tc = client(problem(423, "project_locked"));
+        LockedException e = assertThrows(LockedException.class, () -> tc.taxValidation().validationResults().getValidationResult(UUID.fromString(ID)));
+        assertEquals("project_locked", e.getCode());
     }
 
     @Test

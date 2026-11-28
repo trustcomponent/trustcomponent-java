@@ -2,14 +2,21 @@
 package com.trustcomponent.sdk.generated.modules;
 
 import com.trustcomponent.sdk.generated.ApiClient;
+import com.trustcomponent.sdk.generated.api.PlatformProjectsApi;
 import com.trustcomponent.sdk.generated.api.PlatformEventsApi;
 
 public class PlatformModule {
 
+    private final PlatformProjectsApi projects;
     private final PlatformEventsApi events;
 
     public PlatformModule(ApiClient apiClient) {
+        this.projects = new PlatformProjectsApi(apiClient);
         this.events = new PlatformEventsApi(apiClient);
+    }
+
+    public PlatformProjectsApi projects() {
+        return projects;
     }
 
     public PlatformEventsApi events() {

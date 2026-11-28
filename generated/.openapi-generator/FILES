@@ -31,6 +31,7 @@ src/main/java/com/trustcomponent/sdk/generated/api/AnalyticsWebsitesApi.java
 src/main/java/com/trustcomponent/sdk/generated/api/CaptchaVerificationsApi.java
 src/main/java/com/trustcomponent/sdk/generated/api/MonitoringHeartbeatsApi.java
 src/main/java/com/trustcomponent/sdk/generated/api/PlatformEventsApi.java
+src/main/java/com/trustcomponent/sdk/generated/api/PlatformProjectsApi.java
 src/main/java/com/trustcomponent/sdk/generated/api/TaxValidationSchedulesApi.java
 src/main/java/com/trustcomponent/sdk/generated/api/TaxValidationValidationResultsApi.java
 src/main/java/com/trustcomponent/sdk/generated/api/TaxValidationValidationsApi.java
@@ -76,6 +77,10 @@ src/main/java/com/trustcomponent/sdk/generated/model/PlatformEventOrigin.java
 src/main/java/com/trustcomponent/sdk/generated/model/PlatformEventRef.java
 src/main/java/com/trustcomponent/sdk/generated/model/PlatformEventSourceEnum.java
 src/main/java/com/trustcomponent/sdk/generated/model/PlatformEventsPage.java
+src/main/java/com/trustcomponent/sdk/generated/model/PlatformProject.java
+src/main/java/com/trustcomponent/sdk/generated/model/PlatformProjectModuleEnum.java
+src/main/java/com/trustcomponent/sdk/generated/model/PlatformProjectRoleEnum.java
+src/main/java/com/trustcomponent/sdk/generated/model/PlatformProjectsPage.java
 src/main/java/com/trustcomponent/sdk/generated/model/TaxValidationMatchStatusEnum.java
 src/main/java/com/trustcomponent/sdk/generated/model/TaxValidationProviderEnum.java
 src/main/java/com/trustcomponent/sdk/generated/model/TaxValidationProviderStatusEnum.java
