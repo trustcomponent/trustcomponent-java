@@ -2,6 +2,7 @@ package com.trustcomponent.sdk;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import com.trustcomponent.sdk.exception.TrustComponentException;
 import com.trustcomponent.sdk.exception.ConflictException;
 import com.trustcomponent.sdk.exception.LockedException;
 import com.trustcomponent.sdk.exception.NotFoundException;
@@ -84,6 +85,13 @@ class TrustComponentTest {
         assertTrue(request.getRequestHeaders().getFirst("User-Agent").startsWith("trustcomponent-java/"));
         String metadata = new String(Base64.getDecoder().decode(request.getRequestHeaders().getFirst("TrustComponent-Sdk")), StandardCharsets.UTF_8);
         assertTrue(metadata.contains("\"sdk\":\"java\"") && metadata.contains("\"integration\":\"test-suite/1.0\""), metadata);
+    }
+
+    @Test
+    void anUnreadableResultIsAnUncheckedSdkException() throws Exception {
+        TrustComponent tc = client(new Answer(200, Map.of("Content-Type", "application/json"), "{not json"));
+        TrustComponentException e = assertThrows(TrustComponentException.class, () -> tc.captcha().getVerificationResult(token(false)));
+        assertEquals(0, e.getStatus());
     }
 
     @Test

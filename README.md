@@ -11,11 +11,11 @@ Requires Java 11 or newer; works from Kotlin, Groovy and Scala.
 <dependency>
     <groupId>com.trustcomponent</groupId>
     <artifactId>trustcomponent-java</artifactId>
-    <version>VERSION</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.trustcomponent:trustcomponent-java:VERSION")`
+Gradle: `implementation("com.trustcomponent:trustcomponent-java:1.0.0")`
 
 ## Check a TrustCaptcha result
 
@@ -24,7 +24,7 @@ The widget writes a verification token into your form. One call turns it into th
 ```java
 TrustComponent tc = new TrustComponent("ak_…");
 CaptchaVerificationResult result = tc.captcha().getVerificationResult(request.getParameter("tc-verification-token"));
-if (Boolean.TRUE.equals(result.getVerificationPassed())) { /* … */ }
+if (result.getVerificationPassed()) { /* … */ }
 ```
 
 Create the API key (`ak_…`) in the dashboard under the project's API keys, or under the agency's API keys to reach its client projects. The key decides which projects and modules the client can use.
