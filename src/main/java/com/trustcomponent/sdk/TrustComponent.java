@@ -1,12 +1,10 @@
 package com.trustcomponent.sdk;
 
-import com.trustcomponent.sdk.generated.ApiClient;
-import com.trustcomponent.sdk.generated.modules.AnalyticsModule;
-import com.trustcomponent.sdk.generated.modules.MonitoringModule;
-import com.trustcomponent.sdk.generated.modules.PlatformModule;
-import com.trustcomponent.sdk.generated.modules.SdkVersion;
-import com.trustcomponent.sdk.generated.modules.TaxValidationModule;
+import com.trustcomponent.sdk.client.ApiClient;
 
+import java.net.Authenticator;
+import java.net.PasswordAuthentication;
+import java.net.ProxySelector;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
@@ -24,6 +22,9 @@ public final class TrustComponent {
     private final AnalyticsModule analytics;
     private final MonitoringModule monitoring;
     private final TaxValidationModule taxValidation;
+    private static final java.util.regex.Pattern INTEGRATION = java.util.regex.Pattern.compile("[a-z0-9][a-z0-9._-]{0,49}/\\S{1,32}");
+    private static final String TUNNELING_DISABLED_SCHEMES = "jdk.http.auth.tunneling.disabledSchemes";
+
     private final PlatformModule platform;
 
     public TrustComponent(String apiKey) {
@@ -33,8 +34,10 @@ public final class TrustComponent {
     TrustComponent(TrustComponentBuilder s) {
         String apiKey = s.apiKey == null ? "" : s.apiKey.trim();
         if (apiKey.isEmpty()) throw new IllegalArgumentException("apiKey must not be empty");
+        if (s.integration != null && !INTEGRATION.matcher(s.integration).matches()) throw new IllegalArgumentException("integration must look like name/version, e.g. my-plugin/1.2.0");
         HttpClient.Builder httpBuilder = HttpClient.newBuilder().connectTimeout(s.connectTimeout);
-        if (s.proxy != null) httpBuilder.proxy(s.proxy);
+        httpBuilder.proxy(s.proxy != null ? s.proxy : ProxySelector.getDefault());
+        if (s.proxyCredentials != null) httpBuilder.authenticator(proxyAuthenticator(s.proxyCredentials));
         HttpClient http = new SdkHttpClient(httpBuilder.build(), s.maxRetries, s.deprecationWarnings, s.logger);
         String sdkHeader = sdkHeader(s.integration);
         ApiClient apiClient = new ApiClient() {
@@ -79,6 +82,18 @@ public final class TrustComponent {
 
     public PlatformModule platform() {
         return platform;
+    }
+
+    private static Authenticator proxyAuthenticator(PasswordAuthentication credentials) {
+
+        // the JDK refuses Basic for HTTPS tunnels unless this property says otherwise; an explicit setting of the application wins
+        if (System.getProperty(TUNNELING_DISABLED_SCHEMES) == null) System.setProperty(TUNNELING_DISABLED_SCHEMES, "");
+        return new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return getRequestorType() == RequestorType.PROXY ? credentials : null;
+            }
+        };
     }
 
     private static String sdkHeader(String integration) {

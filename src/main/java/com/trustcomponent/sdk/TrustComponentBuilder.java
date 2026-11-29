@@ -1,6 +1,10 @@
 package com.trustcomponent.sdk;
 
 import java.net.InetSocketAddress;
+import java.net.PasswordAuthentication;
+import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.net.ProxySelector;
 import java.time.Duration;
 import java.util.function.Consumer;
@@ -11,8 +15,9 @@ public final class TrustComponentBuilder {
     final String apiKey;
     String host = "https://api.trustcomponent.com";
     Duration connectTimeout = Duration.ofSeconds(3);
-    Duration timeout = Duration.ofSeconds(10);
+    Duration timeout = Duration.ofSeconds(30);
     ProxySelector proxy;
+    PasswordAuthentication proxyCredentials;
     int maxRetries = 2;
     boolean deprecationWarnings = true;
     String integration;
@@ -32,6 +37,22 @@ public final class TrustComponentBuilder {
     public TrustComponentBuilder timeout(Duration timeout) { this.timeout = timeout; return this; }
 
     public TrustComponentBuilder proxy(String host, int port) { this.proxy = ProxySelector.of(new InetSocketAddress(host, port)); return this; }
+
+    /** HTTP proxy, e.g. {@code http://proxy.example.com:3128}; credentials in the url ({@code http://user:password@…}) are sent as proxy authentication. */
+    public TrustComponentBuilder proxy(String url) {
+        URI uri = URI.create(url);
+        proxy(uri.getHost(), uri.getPort() == -1 ? 80 : uri.getPort());
+        if (uri.getRawUserInfo() != null) {
+            String[] userInfo = uri.getRawUserInfo().split(":", 2);
+            proxyAuthentication(decode(userInfo[0]), userInfo.length > 1 ? decode(userInfo[1]) : "");
+        }
+        return this;
+    }
+
+    /** Credentials for a proxy that requires Basic authentication. */
+    public TrustComponentBuilder proxyAuthentication(String username, String password) { this.proxyCredentials = new PasswordAuthentication(username, password.toCharArray()); return this; }
+
+    private static String decode(String value) { return URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8); }
 
     public TrustComponentBuilder proxy(ProxySelector proxy) { this.proxy = proxy; return this; }
 

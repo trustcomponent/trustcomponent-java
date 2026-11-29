@@ -21,6 +21,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
@@ -30,12 +31,15 @@ import java.util.function.Consumer;
 /**
  * The single HTTP path of the SDK: retries what the API reserves for retries (429 with Retry-After, 502/503/504,
  * no response at all), warns once per deprecated operation and turns every other non-2xx answer into a typed
- * {@link TrustComponentException} before the generated code sees it.
+ * {@link TrustComponentException} before the generated code sees it. Every write carries an Idempotency-Key (the
+ * caller's or a new one) that stays the same across the retries, so a retry never acts twice.
  */
 final class SdkHttpClient extends HttpClient {
 
     private static final Set<Integer> RETRYABLE_STATUS = Set.of(502, 503, 504);
     private static final int MAX_RETRY_AFTER_SECONDS = 60;
+    private static final Set<String> WRITE_METHODS = Set.of("POST", "PUT", "PATCH", "DELETE");
+    private static final String IDEMPOTENCY_KEY = "Idempotency-Key";
     private static final Set<String> WARNED_OPERATIONS = ConcurrentHashMap.newKeySet();
     private static final ObjectMapper JSON = new ObjectMapper();
 
@@ -52,7 +56,8 @@ final class SdkHttpClient extends HttpClient {
     }
 
     @Override
-    public <T> HttpResponse<T> send(HttpRequest request, HttpResponse.BodyHandler<T> handler) throws IOException, InterruptedException {
+    public <T> HttpResponse<T> send(HttpRequest original, HttpResponse.BodyHandler<T> handler) throws IOException, InterruptedException {
+        HttpRequest request = withIdempotencyKey(original);
         for (int attempt = 0; ; attempt++) {
             HttpResponse<T> response;
             try {
@@ -62,7 +67,7 @@ final class SdkHttpClient extends HttpClient {
                     Thread.sleep(backoffMs(attempt));
                     continue;
                 }
-                throw new ConnectionException("TrustComponent API not reachable: " + e.getMessage(), e);
+                throw new ConnectionException("TrustComponent API not reachable: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()), e);
             }
             warnIfDeprecated(request, response);
             int status = response.statusCode();
@@ -85,7 +90,7 @@ final class SdkHttpClient extends HttpClient {
             try {
                 return send(request, handler);
             } catch (IOException e) {
-                throw new ConnectionException("TrustComponent API not reachable: " + e.getMessage(), e);
+                throw new ConnectionException("TrustComponent API not reachable: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()), e);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 throw new ConnectionException("Interrupted", e);
@@ -96,6 +101,18 @@ final class SdkHttpClient extends HttpClient {
     @Override
     public <T> CompletableFuture<HttpResponse<T>> sendAsync(HttpRequest request, HttpResponse.BodyHandler<T> handler, HttpResponse.PushPromiseHandler<T> pushPromiseHandler) {
         return sendAsync(request, handler);
+    }
+
+    // HttpRequest.newBuilder(request, filter) needs Java 16; the SDK runs on 11.
+    private static HttpRequest withIdempotencyKey(HttpRequest request) {
+        if (!WRITE_METHODS.contains(request.method()) || request.headers().firstValue(IDEMPOTENCY_KEY).isPresent()) return request;
+        HttpRequest.Builder copy = HttpRequest.newBuilder(request.uri())
+                .method(request.method(), request.bodyPublisher().orElse(HttpRequest.BodyPublishers.noBody()))
+                .expectContinue(request.expectContinue());
+        request.timeout().ifPresent(copy::timeout);
+        request.version().ifPresent(copy::version);
+        request.headers().map().forEach((name, values) -> values.forEach(value -> copy.header(name, value)));
+        return copy.header(IDEMPOTENCY_KEY, UUID.randomUUID().toString()).build();
     }
 
     private static long backoffMs(int attempt) {

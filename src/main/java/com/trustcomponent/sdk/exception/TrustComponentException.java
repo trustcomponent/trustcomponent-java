@@ -31,12 +31,12 @@ public class TrustComponentException extends RuntimeException {
     public static TrustComponentException of(int status, Map<String, Object> problem, Integer retryAfterSeconds) {
         String code = problem != null && problem.get("code") instanceof String ? (String) problem.get("code") : null;
         String detail = problem != null && problem.get("detail") instanceof String ? (String) problem.get("detail") : null;
-        String message = "TrustComponent API answered " + status + (code != null ? " (" + code + ")" : "") + (detail != null ? ": " + detail : "");
+        String message = status == 407 ? "The proxy answered 407 Proxy Authentication Required: check the proxy credentials" : "TrustComponent API answered " + status + (code != null ? " (" + code + ")" : "") + (detail != null ? ": " + detail : "");
         if (status == 410 && "operation_retired".equals(code)) return new OperationRetiredException(message + ". Update the TrustComponent SDK.", status, code, detail);
         switch (status) {
             case 400: case 422: return new InvalidRequestException(message, status, code, detail);
             case 401: return new AuthenticationException(message, status, code, detail);
-            case 402: return new PlanLimitException(message, status, code, detail);
+            case 402: return new PaymentRequiredException(message, status, code, detail);
             case 403: return new PermissionException(message, status, code, detail);
             case 404: return new NotFoundException(message, status, code, detail);
             case 409: case 412: return new ConflictException(message, status, code, detail);

@@ -3,6 +3,7 @@ package com.trustcomponent.sdk;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import com.trustcomponent.sdk.exception.TrustComponentException;
+import com.trustcomponent.sdk.model.TaxValidationValidationCreateParams;
 import com.trustcomponent.sdk.exception.ConflictException;
 import com.trustcomponent.sdk.exception.LockedException;
 import com.trustcomponent.sdk.exception.NotFoundException;
@@ -23,14 +24,15 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TrustComponentTest {
 
     private static final String ID = "cc2e2d5e-d1ef-4a7f-a7bd-dec5b37df47a";
-    private static final String RESULT = "{\"captchaId\":\"" + ID + "\",\"verificationId\":\"" + ID + "\",\"verificationPassed\":true,\"score\":0.3,"
-            + "\"decisionType\":\"STANDARD\",\"decisionAction\":\"ALLOW\",\"gatewayFailoverActive\":false,\"riskScoringEnabled\":true,\"minimalDataModeEnabled\":false,"
+    private static final String RESULT = "{\"captchaId\":\"" + ID + "\",\"verificationId\":\"" + ID + "\",\"isVerificationPassed\":true,\"score\":0.3,"
+            + "\"decisionType\":\"STANDARD\",\"decisionAction\":\"ALLOW\",\"isGatewayFailoverActive\":false,\"isRiskScoringEnabled\":true,\"isMinimalDataModeEnabled\":false,"
             + "\"origin\":\"https://example.com\",\"ipAddress\":\"1.2.3.4\",\"countryCode\":\"DE\",\"deviceFamily\":\"Desktop\",\"operatingSystem\":\"Linux\",\"browser\":\"Firefox\","
             + "\"verificationStartedAt\":\"2020-01-01T13:30:05.941Z\",\"verificationFinishedAt\":\"2020-01-01T13:30:05.941Z\",\"resultExpiresAt\":\"2020-01-01T13:30:05.941Z\","
             + "\"resultFirstFetchedAt\":\"2020-01-01T13:30:05.941Z\",\"resultLastFetchedAt\":\"2020-01-01T13:30:05.941Z\"}";
@@ -74,10 +76,47 @@ class TrustComponentTest {
     }
 
     @Test
+    void everyWriteCarriesOneIdempotencyKeyTheSameOnEveryRetryAndAKeyOfTheCallerWins() throws Exception {
+        Answer created = new Answer(201, Map.of("Content-Type", "application/json"), "{\"validationRequestId\":\"" + ID + "\",\"taxIdentifierId\":\"" + ID
+                + "\",\"status\":\"PENDING\",\"input\":{\"countryCode\":\"DE\",\"rawValue\":\"DE123456789\",\"scheme\":\"EU_VAT\",\"normalizedValue\":\"DE123456789\",\"customerMetadata\":{}}}");
+        var validations = client(new Answer(503, Map.of(), ""), new Answer(502, Map.of(), ""), created, created, created, ok(Map.of())).taxValidation().validations();
+        var params = new TaxValidationValidationCreateParams().countryCode("DE").rawValue("DE123456789");
+
+        validations.createValidation(UUID.fromString(ID), params);
+        validations.createValidation(UUID.fromString(ID), params);
+        validations.createValidation(UUID.fromString(ID), params, Map.of("Idempotency-Key", "order-4711"));
+        stop();
+        client(ok(Map.of())).captcha().verifications().getResult(UUID.fromString(ID), null);
+
+        List<String> keys = new ArrayList<>();
+        requests.forEach(r -> keys.add(r.getRequestHeaders().getFirst("Idempotency-Key")));
+        assertTrue(keys.get(0).matches("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"), keys.get(0));
+        assertEquals(List.of(keys.get(0), keys.get(0), keys.get(0)), keys.subList(0, 3));
+        assertTrue(!keys.get(3).equals(keys.get(0)));
+        assertEquals("order-4711", keys.get(4));
+        assertEquals(null, keys.get(5));
+    }
+
+    @Test
+    void anIntegrationThatIsNotNameSlashVersionFailsWhenTheClientIsBuilt() {
+        var e = assertThrows(IllegalArgumentException.class, () -> TrustComponent.builder("ak_test").integration("My Plugin").build());
+        assertTrue(e.getMessage().startsWith("integration must look like name/version"));
+        TrustComponent.builder("ak_test").integration("trustcomponent-wordpress-plugin/1.2.3").build();
+    }
+
+    @Test
+    void proxyUrlWithCredentialsSetsProxyAuthentication() {
+        var builder = TrustComponent.builder("ak_test").proxy("http://user:p%40ss@proxy.example.com:3128");
+        assertEquals("user", builder.proxyCredentials.getUserName());
+        assertEquals("p@ss", new String(builder.proxyCredentials.getPassword()));
+        assertNull(TrustComponent.builder("ak_test").proxy("http://proxy.example.com:3128").proxyCredentials);
+    }
+
+    @Test
     void sendsKeyUserAgentAndMetadataAndDecodesTheWidgetToken() throws Exception {
         var result = client(ok(Map.of())).captcha().getVerificationResult(token(true));
 
-        assertEquals(true, result.getVerificationPassed());
+        assertEquals(true, result.getIsVerificationPassed());
         HttpExchange request = requests.get(0);
         assertEquals("/captcha/v3/verifications/" + ID + "/results", request.getRequestURI().getPath());
         assertEquals("clientFailover=true", request.getRequestURI().getQuery());

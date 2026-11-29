@@ -3,9 +3,8 @@ package com.trustcomponent.sdk;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.trustcomponent.sdk.exception.VerificationTokenInvalidException;
-import com.trustcomponent.sdk.generated.ApiClient;
-import com.trustcomponent.sdk.generated.model.CaptchaVerificationResult;
-import com.trustcomponent.sdk.generated.modules.CaptchaModuleBase;
+import com.trustcomponent.sdk.client.ApiClient;
+import com.trustcomponent.sdk.model.CaptchaVerificationResult;
 
 import java.util.Base64;
 import java.util.UUID;

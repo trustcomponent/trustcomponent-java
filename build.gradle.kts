@@ -16,14 +16,13 @@ java {
 tasks.compileJava { options.release = 11 }
 tasks.withType<Javadoc>().configureEach { (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet") }
 
-sourceSets { main { java.srcDir("generated/src/main/java") } }
+sourceSets { main { java.srcDir("api/src/main/java") } }
 
 repositories { mavenCentral() }
 
 dependencies {
-    api("com.fasterxml.jackson.core:jackson-databind:2.21.1")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.21.1")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.1")
-    implementation("jakarta.annotation:jakarta.annotation-api:2.1.1")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
