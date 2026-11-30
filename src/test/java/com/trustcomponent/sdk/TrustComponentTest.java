@@ -124,7 +124,7 @@ class TrustComponentTest {
     void sendsKeyUserAgentAndMetadataAndDecodesTheWidgetToken() throws Exception {
         var result = client(ok(Map.of())).captcha().getVerificationResult(token(true));
 
-        assertEquals(true, result.getIsVerificationPassed());
+        assertEquals(true, result.isVerificationPassed());
         HttpExchange request = requests.get(0);
         assertEquals("/captcha/v3/verifications/" + ID + "/results", request.getRequestURI().getPath());
         assertEquals("clientFailover=true", request.getRequestURI().getQuery());
@@ -228,6 +228,6 @@ class TrustComponentTest {
 
         assertEquals(1, warnings.size());
         assertTrue(warnings.get(0).contains("15 Jul 2027"));
-        assertThrows(OperationRetiredException.class, () -> tc.platform().events().getEvents(null, null, null, null, null));
+        assertThrows(OperationRetiredException.class, () -> tc.platform().projects().getProjects(null, null));
     }
 }

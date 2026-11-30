@@ -154,7 +154,7 @@ public class TaxValidationValidationResultsApi {
 
   /**
    * Returns a single validation result (e.g. the one referenced in a webhook notification)
-   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts.
+   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts. The result names its project, so any key of the project or of an agency that reaches the project can read it, also while the project is locked. 
    * @param validationResultId Id of the validation result (required)
    * @return TaxValidationValidationResult
    * @throws ApiException if fails to make API call
@@ -165,7 +165,7 @@ public class TaxValidationValidationResultsApi {
 
   /**
    * Returns a single validation result (e.g. the one referenced in a webhook notification)
-   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts.
+   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts. The result names its project, so any key of the project or of an agency that reaches the project can read it, also while the project is locked. 
    * @param validationResultId Id of the validation result (required)
    * @param headers Optional headers to include in the request
    * @return TaxValidationValidationResult
@@ -178,7 +178,7 @@ public class TaxValidationValidationResultsApi {
 
   /**
    * Returns a single validation result (e.g. the one referenced in a webhook notification)
-   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts.
+   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts. The result names its project, so any key of the project or of an agency that reaches the project can read it, also while the project is locked. 
    * @param validationResultId Id of the validation result (required)
    * @return ApiResponse&lt;TaxValidationValidationResult&gt;
    * @throws ApiException if fails to make API call
@@ -189,7 +189,7 @@ public class TaxValidationValidationResultsApi {
 
   /**
    * Returns a single validation result (e.g. the one referenced in a webhook notification)
-   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts.
+   * The result of a finished validation, with the input it was run with, the outcome, what the registry returned and the match verdicts. The result names its project, so any key of the project or of an agency that reaches the project can read it, also while the project is locked. 
    * @param validationResultId Id of the validation result (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;TaxValidationValidationResult&gt;
@@ -251,7 +251,7 @@ public class TaxValidationValidationResultsApi {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
-    String localVarPath = "/taxvalidation/v1/validation-results/{validationResultId}"
+    String localVarPath = "/taxvalidation/v2/validation-results/{validationResultId}"
         .replace("{validationResultId}", ApiClient.urlEncode(validationResultId.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));

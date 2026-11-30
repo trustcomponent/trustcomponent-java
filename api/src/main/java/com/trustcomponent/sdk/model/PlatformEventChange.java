@@ -162,7 +162,7 @@ public class PlatformEventChange {
   
   @JsonProperty(value = JSON_PROPERTY_IS_REDACTED, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Boolean getIsRedacted() {
+  public Boolean isRedacted() {
     return isRedacted;
   }
 
@@ -272,8 +272,8 @@ public class PlatformEventChange {
     }
 
     // add `isRedacted` to the URL query string
-    if (getIsRedacted() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisRedacted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsRedacted()))));
+    if (isRedacted() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisRedacted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isRedacted()))));
     }
 
     return joiner.toString();

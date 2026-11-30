@@ -362,7 +362,7 @@ public class AnalyticsServerEventBatchEventCreateParams {
   
   @JsonProperty(value = JSON_PROPERTY_HAS_CONSENT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getHasConsent() {
+  public Boolean hasConsent() {
     return hasConsent;
   }
 
@@ -626,8 +626,8 @@ public class AnalyticsServerEventBatchEventCreateParams {
     }
 
     // add `hasConsent` to the URL query string
-    if (getHasConsent() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%shasConsent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHasConsent()))));
+    if (hasConsent() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%shasConsent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(hasConsent()))));
     }
 
     // add `properties` to the URL query string

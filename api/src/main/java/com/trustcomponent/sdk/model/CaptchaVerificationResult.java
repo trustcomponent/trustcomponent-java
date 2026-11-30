@@ -189,7 +189,7 @@ public class CaptchaVerificationResult {
   
   @JsonProperty(value = JSON_PROPERTY_IS_VERIFICATION_PASSED, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Boolean getIsVerificationPassed() {
+  public Boolean isVerificationPassed() {
     return isVerificationPassed;
   }
 
@@ -287,7 +287,7 @@ public class CaptchaVerificationResult {
   
   @JsonProperty(value = JSON_PROPERTY_IS_GATEWAY_FAILOVER_ACTIVE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Boolean getIsGatewayFailoverActive() {
+  public Boolean isGatewayFailoverActive() {
     return isGatewayFailoverActive;
   }
 
@@ -311,7 +311,7 @@ public class CaptchaVerificationResult {
   
   @JsonProperty(value = JSON_PROPERTY_IS_RISK_SCORING_ENABLED, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Boolean getIsRiskScoringEnabled() {
+  public Boolean isRiskScoringEnabled() {
     return isRiskScoringEnabled;
   }
 
@@ -335,7 +335,7 @@ public class CaptchaVerificationResult {
   
   @JsonProperty(value = JSON_PROPERTY_IS_MINIMAL_DATA_MODE_ENABLED, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Boolean getIsMinimalDataModeEnabled() {
+  public Boolean isMinimalDataModeEnabled() {
     return isMinimalDataModeEnabled;
   }
 
@@ -729,8 +729,8 @@ public class CaptchaVerificationResult {
     }
 
     // add `isVerificationPassed` to the URL query string
-    if (getIsVerificationPassed() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisVerificationPassed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsVerificationPassed()))));
+    if (isVerificationPassed() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisVerificationPassed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isVerificationPassed()))));
     }
 
     // add `score` to the URL query string
@@ -749,18 +749,18 @@ public class CaptchaVerificationResult {
     }
 
     // add `isGatewayFailoverActive` to the URL query string
-    if (getIsGatewayFailoverActive() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisGatewayFailoverActive%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsGatewayFailoverActive()))));
+    if (isGatewayFailoverActive() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisGatewayFailoverActive%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isGatewayFailoverActive()))));
     }
 
     // add `isRiskScoringEnabled` to the URL query string
-    if (getIsRiskScoringEnabled() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisRiskScoringEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsRiskScoringEnabled()))));
+    if (isRiskScoringEnabled() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisRiskScoringEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isRiskScoringEnabled()))));
     }
 
     // add `isMinimalDataModeEnabled` to the URL query string
-    if (getIsMinimalDataModeEnabled() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisMinimalDataModeEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsMinimalDataModeEnabled()))));
+    if (isMinimalDataModeEnabled() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisMinimalDataModeEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isMinimalDataModeEnabled()))));
     }
 
     // add `origin` to the URL query string

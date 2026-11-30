@@ -153,7 +153,7 @@ public class MonitoringMonitorsApi {
 
   /**
    * Registers a heartbeat ping of a heartbeat monitor
-   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A paused monitor accepts the ping and answers 204 without changing its state. 
+   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A tool that cannot set a header sends the token in the query instead (&#x60;?token&#x3D;hbt_…&#x60;), by POST or by GET. A paused monitor accepts the ping and answers 204 without changing its state. 
    * @param monitorId Id of the heartbeat monitor (required)
    * @throws ApiException if fails to make API call
    */
@@ -163,7 +163,7 @@ public class MonitoringMonitorsApi {
 
   /**
    * Registers a heartbeat ping of a heartbeat monitor
-   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A paused monitor accepts the ping and answers 204 without changing its state. 
+   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A tool that cannot set a header sends the token in the query instead (&#x60;?token&#x3D;hbt_…&#x60;), by POST or by GET. A paused monitor accepts the ping and answers 204 without changing its state. 
    * @param monitorId Id of the heartbeat monitor (required)
    * @param headers Optional headers to include in the request
    * @throws ApiException if fails to make API call
@@ -174,7 +174,7 @@ public class MonitoringMonitorsApi {
 
   /**
    * Registers a heartbeat ping of a heartbeat monitor
-   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A paused monitor accepts the ping and answers 204 without changing its state. 
+   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A tool that cannot set a header sends the token in the query instead (&#x60;?token&#x3D;hbt_…&#x60;), by POST or by GET. A paused monitor accepts the ping and answers 204 without changing its state. 
    * @param monitorId Id of the heartbeat monitor (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -185,7 +185,7 @@ public class MonitoringMonitorsApi {
 
   /**
    * Registers a heartbeat ping of a heartbeat monitor
-   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A paused monitor accepts the ping and answers 204 without changing its state. 
+   * Call it from the monitored system on its own schedule. When no ping arrives within the interval plus grace period of the monitor, the monitor goes into outage.  Authenticate with an API key of the project or of an agency that manages it (role MEMBER), or with the heartbeat token of this monitor (&#x60;Authorization: Bearer hbt_…&#x60;, shown in the dashboard), so a cron job needs no API key. A tool that cannot set a header sends the token in the query instead (&#x60;?token&#x3D;hbt_…&#x60;), by POST or by GET. A paused monitor accepts the ping and answers 204 without changing its state. 
    * @param monitorId Id of the heartbeat monitor (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;

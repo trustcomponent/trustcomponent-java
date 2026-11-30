@@ -24,7 +24,7 @@ The widget writes a verification token into your form. One call turns it into th
 ```java
 TrustComponent tc = new TrustComponent("ak_…");
 CaptchaVerificationResult result = tc.captcha().getVerificationResult(request.getParameter("tc-verification-token"));
-if (result.getIsVerificationPassed()) { /* … */ }
+if (result.isVerificationPassed()) { /* … */ }
 ```
 
 Create the API key (`ak_…`) in the dashboard under the project's API keys, or under the agency's API keys to reach its client projects. The key decides which projects and modules the client can use.

@@ -17,7 +17,6 @@ import com.trustcomponent.sdk.model.AnalyticsServerEventBatchEventCreateParams;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -26,7 +25,6 @@ import com.trustcomponent.sdk.client.ApiClient;
  * AnalyticsServerEventBatchCreateParams
  */
 @JsonPropertyOrder({
-  AnalyticsServerEventBatchCreateParams.JSON_PROPERTY_WEBSITE_ID,
   AnalyticsServerEventBatchCreateParams.JSON_PROPERTY_SENT_AT,
   AnalyticsServerEventBatchCreateParams.JSON_PROPERTY_HAS_CONSENT,
   AnalyticsServerEventBatchCreateParams.JSON_PROPERTY_RELEASE,
@@ -34,10 +32,6 @@ import com.trustcomponent.sdk.client.ApiClient;
 })
 
 public class AnalyticsServerEventBatchCreateParams {
-  public static final String JSON_PROPERTY_WEBSITE_ID = "websiteId";
-  
-  private UUID websiteId;
-
   public static final String JSON_PROPERTY_SENT_AT = "sentAt";
   
   private String sentAt;
@@ -56,30 +50,6 @@ public class AnalyticsServerEventBatchCreateParams {
 
   public AnalyticsServerEventBatchCreateParams() { 
   }
-
-  public AnalyticsServerEventBatchCreateParams websiteId(UUID websiteId) {
-    this.websiteId = websiteId;
-    return this;
-  }
-
-  /**
-   * Id of the website the events belong to, shown in the website settings next to the site key
-   * @return websiteId
-   */
-  
-  @JsonProperty(value = JSON_PROPERTY_WEBSITE_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public UUID getWebsiteId() {
-    return websiteId;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_WEBSITE_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setWebsiteId(UUID websiteId) {
-    this.websiteId = websiteId;
-  }
-
 
   public AnalyticsServerEventBatchCreateParams sentAt(String sentAt) {
     this.sentAt = sentAt;
@@ -117,7 +87,7 @@ public class AnalyticsServerEventBatchCreateParams {
   
   @JsonProperty(value = JSON_PROPERTY_HAS_CONSENT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Boolean getHasConsent() {
+  public Boolean hasConsent() {
     return hasConsent;
   }
 
@@ -197,8 +167,7 @@ public class AnalyticsServerEventBatchCreateParams {
       return false;
     }
     AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams = (AnalyticsServerEventBatchCreateParams) o;
-    return Objects.equals(this.websiteId, analyticsServerEventBatchCreateParams.websiteId) &&
-        Objects.equals(this.sentAt, analyticsServerEventBatchCreateParams.sentAt) &&
+    return Objects.equals(this.sentAt, analyticsServerEventBatchCreateParams.sentAt) &&
         Objects.equals(this.hasConsent, analyticsServerEventBatchCreateParams.hasConsent) &&
         Objects.equals(this.release, analyticsServerEventBatchCreateParams.release) &&
         Objects.equals(this.events, analyticsServerEventBatchCreateParams.events);
@@ -206,14 +175,13 @@ public class AnalyticsServerEventBatchCreateParams {
 
   @Override
   public int hashCode() {
-    return Objects.hash(websiteId, sentAt, hasConsent, release, events);
+    return Objects.hash(sentAt, hasConsent, release, events);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AnalyticsServerEventBatchCreateParams {\n");
-    sb.append("    websiteId: ").append(toIndentedString(websiteId)).append("\n");
     sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
     sb.append("    hasConsent: ").append(toIndentedString(hasConsent)).append("\n");
     sb.append("    release: ").append(toIndentedString(release)).append("\n");
@@ -262,19 +230,14 @@ public class AnalyticsServerEventBatchCreateParams {
 
     StringJoiner joiner = new StringJoiner("&");
 
-    // add `websiteId` to the URL query string
-    if (getWebsiteId() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%swebsiteId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWebsiteId()))));
-    }
-
     // add `sentAt` to the URL query string
     if (getSentAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%ssentAt%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSentAt()))));
     }
 
     // add `hasConsent` to the URL query string
-    if (getHasConsent() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%shasConsent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHasConsent()))));
+    if (hasConsent() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%shasConsent%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(hasConsent()))));
     }
 
     // add `release` to the URL query string

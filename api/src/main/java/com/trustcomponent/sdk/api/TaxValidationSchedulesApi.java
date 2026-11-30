@@ -287,7 +287,7 @@ public class TaxValidationSchedulesApi {
 
   /**
    * Stops and removes a recurring validation schedule
-   * Results the schedule already produced stay.
+   * Results the schedule already produced stay. The schedule names its project, so a key of the project or of an agency that reaches the project with the Member role can delete it. An ended trial does not stop a deletion. 
    * @param scheduleId Id of the schedule (required)
    * @throws ApiException if fails to make API call
    */
@@ -297,7 +297,7 @@ public class TaxValidationSchedulesApi {
 
   /**
    * Stops and removes a recurring validation schedule
-   * Results the schedule already produced stay.
+   * Results the schedule already produced stay. The schedule names its project, so a key of the project or of an agency that reaches the project with the Member role can delete it. An ended trial does not stop a deletion. 
    * @param scheduleId Id of the schedule (required)
    * @param headers Optional headers to include in the request
    * @throws ApiException if fails to make API call
@@ -308,7 +308,7 @@ public class TaxValidationSchedulesApi {
 
   /**
    * Stops and removes a recurring validation schedule
-   * Results the schedule already produced stay.
+   * Results the schedule already produced stay. The schedule names its project, so a key of the project or of an agency that reaches the project with the Member role can delete it. An ended trial does not stop a deletion. 
    * @param scheduleId Id of the schedule (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -319,7 +319,7 @@ public class TaxValidationSchedulesApi {
 
   /**
    * Stops and removes a recurring validation schedule
-   * Results the schedule already produced stay.
+   * Results the schedule already produced stay. The schedule names its project, so a key of the project or of an agency that reaches the project with the Member role can delete it. An ended trial does not stop a deletion. 
    * @param scheduleId Id of the schedule (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;
@@ -370,7 +370,7 @@ public class TaxValidationSchedulesApi {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
-    String localVarPath = "/taxvalidation/v1/schedules/{scheduleId}"
+    String localVarPath = "/taxvalidation/v2/schedules/{scheduleId}"
         .replace("{scheduleId}", ApiClient.urlEncode(scheduleId.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));

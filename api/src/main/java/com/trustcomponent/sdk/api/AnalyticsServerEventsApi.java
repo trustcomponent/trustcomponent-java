@@ -9,6 +9,7 @@ import com.trustcomponent.sdk.client.Pair;
 
 import com.trustcomponent.sdk.model.AnalyticsServerEventBatchCreateParams;
 import com.trustcomponent.sdk.model.AnalyticsServerEventBatchResult;
+import java.util.UUID;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -154,49 +155,53 @@ public class AnalyticsServerEventsApi {
 
   /**
    * Accepts a batch of events from a customer backend
-   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with a project API key; the batch names the website, which must belong to the project of the key. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
-   * @param analyticsServerEventBatchCreateParams Website, the consent the operator vouches for, and the events (required)
+   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with an API key of the website&#39;s project, or of an agency that reaches it with the Member role. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
+   * @param analyticsServerEventBatchCreateParams The consent the operator vouches for, and the events (required)
    * @return AnalyticsServerEventBatchResult
    * @throws ApiException if fails to make API call
    */
-  public AnalyticsServerEventBatchResult createServerEventBatch(AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams) throws ApiException {
-    return createServerEventBatch(analyticsServerEventBatchCreateParams, null);
+  public AnalyticsServerEventBatchResult createServerEventBatch(UUID websiteId, AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams) throws ApiException {
+    return createServerEventBatch(websiteId, analyticsServerEventBatchCreateParams, null);
   }
 
   /**
    * Accepts a batch of events from a customer backend
-   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with a project API key; the batch names the website, which must belong to the project of the key. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
-   * @param analyticsServerEventBatchCreateParams Website, the consent the operator vouches for, and the events (required)
+   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with an API key of the website&#39;s project, or of an agency that reaches it with the Member role. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
+   * @param analyticsServerEventBatchCreateParams The consent the operator vouches for, and the events (required)
    * @param headers Optional headers to include in the request
    * @return AnalyticsServerEventBatchResult
    * @throws ApiException if fails to make API call
    */
-  public AnalyticsServerEventBatchResult createServerEventBatch(AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams, Map<String, String> headers) throws ApiException {
-    ApiResponse<AnalyticsServerEventBatchResult> localVarResponse = createServerEventBatchWithHttpInfo(analyticsServerEventBatchCreateParams, headers);
+  public AnalyticsServerEventBatchResult createServerEventBatch(UUID websiteId, AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams, Map<String, String> headers) throws ApiException {
+    ApiResponse<AnalyticsServerEventBatchResult> localVarResponse = createServerEventBatchWithHttpInfo(websiteId, analyticsServerEventBatchCreateParams, headers);
     return localVarResponse.getData();
   }
 
   /**
    * Accepts a batch of events from a customer backend
-   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with a project API key; the batch names the website, which must belong to the project of the key. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
-   * @param analyticsServerEventBatchCreateParams Website, the consent the operator vouches for, and the events (required)
+   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with an API key of the website&#39;s project, or of an agency that reaches it with the Member role. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
+   * @param analyticsServerEventBatchCreateParams The consent the operator vouches for, and the events (required)
    * @return ApiResponse&lt;AnalyticsServerEventBatchResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<AnalyticsServerEventBatchResult> createServerEventBatchWithHttpInfo(AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams) throws ApiException {
-    return createServerEventBatchWithHttpInfo(analyticsServerEventBatchCreateParams, null);
+  public ApiResponse<AnalyticsServerEventBatchResult> createServerEventBatchWithHttpInfo(UUID websiteId, AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams) throws ApiException {
+    return createServerEventBatchWithHttpInfo(websiteId, analyticsServerEventBatchCreateParams, null);
   }
 
   /**
    * Accepts a batch of events from a customer backend
-   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with a project API key; the batch names the website, which must belong to the project of the key. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
-   * @param analyticsServerEventBatchCreateParams Website, the consent the operator vouches for, and the events (required)
+   * Verified business events that do not depend on a browser: a completed order, a refund, a signup confirmed by e-mail, a backend error. Authenticated with an API key of the website&#39;s project, or of an agency that reaches it with the Member role. Every event carries a stable id, so a retried batch never creates a second copy. The address and user agent of the request belong to the sending server and are never used for geo, device or bot detection; the end user&#39;s address and user agent are taken from the event only when the backend sends them explicitly, and neither is stored. A purchase sent from the server replaces the browser purchase of the same order id, a browser purchase never replaces a server one. A session that holds only server events counts for goals and revenue, but is no visit: sessions, visitors and bounce rate count sessions with at least one browser event. The server answers 202 as soon as the accepted events are written and lists per reason how many events it dropped. 
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
+   * @param analyticsServerEventBatchCreateParams The consent the operator vouches for, and the events (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AnalyticsServerEventBatchResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<AnalyticsServerEventBatchResult> createServerEventBatchWithHttpInfo(AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createServerEventBatchRequestBuilder(analyticsServerEventBatchCreateParams, headers);
+  public ApiResponse<AnalyticsServerEventBatchResult> createServerEventBatchWithHttpInfo(UUID websiteId, AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createServerEventBatchRequestBuilder(websiteId, analyticsServerEventBatchCreateParams, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -243,7 +248,11 @@ public class AnalyticsServerEventsApi {
     }
   }
 
-  private HttpRequest.Builder createServerEventBatchRequestBuilder(AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder createServerEventBatchRequestBuilder(UUID websiteId, AnalyticsServerEventBatchCreateParams analyticsServerEventBatchCreateParams, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'websiteId' is set
+    if (websiteId == null) {
+      throw new IllegalArgumentException("Missing the required parameter 'websiteId' when calling createServerEventBatch");
+    }
     // verify the required parameter 'analyticsServerEventBatchCreateParams' is set
     if (analyticsServerEventBatchCreateParams == null) {
       throw new IllegalArgumentException("Missing the required parameter 'analyticsServerEventBatchCreateParams' when calling createServerEventBatch");
@@ -251,7 +260,8 @@ public class AnalyticsServerEventsApi {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
-    String localVarPath = "/analytics/v1/server-events/batches";
+    String localVarPath = "/analytics/v1/websites/{websiteId}/server-events/batches"
+        .replace("{websiteId}", ApiClient.urlEncode(websiteId.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 

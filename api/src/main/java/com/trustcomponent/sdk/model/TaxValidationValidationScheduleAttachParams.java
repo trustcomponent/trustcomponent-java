@@ -140,7 +140,7 @@ public class TaxValidationValidationScheduleAttachParams {
   
   @JsonProperty(value = JSON_PROPERTY_IS_MANUAL_REVIEW_ON_AUTOMATIC_FAILURE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getIsManualReviewOnAutomaticFailure() {
+  public Boolean isManualReviewOnAutomaticFailure() {
     return isManualReviewOnAutomaticFailure;
   }
 
@@ -164,7 +164,7 @@ public class TaxValidationValidationScheduleAttachParams {
   
   @JsonProperty(value = JSON_PROPERTY_IS_ENABLED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getIsEnabled() {
+  public Boolean isEnabled() {
     return isEnabled;
   }
 
@@ -269,13 +269,13 @@ public class TaxValidationValidationScheduleAttachParams {
     }
 
     // add `isManualReviewOnAutomaticFailure` to the URL query string
-    if (getIsManualReviewOnAutomaticFailure() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisManualReviewOnAutomaticFailure%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsManualReviewOnAutomaticFailure()))));
+    if (isManualReviewOnAutomaticFailure() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisManualReviewOnAutomaticFailure%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isManualReviewOnAutomaticFailure()))));
     }
 
     // add `isEnabled` to the URL query string
-    if (getIsEnabled() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sisEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIsEnabled()))));
+    if (isEnabled() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sisEnabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(isEnabled()))));
     }
 
     return joiner.toString();

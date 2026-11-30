@@ -163,7 +163,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the visitors active right now
    * Sessions active in the last five minutes, the pages they are on, and the pageviews of each of the last thirty minutes. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @return AnalyticsRealtime
    * @throws ApiException if fails to make API call
    */
@@ -174,7 +174,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the visitors active right now
    * Sessions active in the last five minutes, the pages they are on, and the pageviews of each of the last thirty minutes. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param headers Optional headers to include in the request
    * @return AnalyticsRealtime
    * @throws ApiException if fails to make API call
@@ -187,7 +187,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the visitors active right now
    * Sessions active in the last five minutes, the pages they are on, and the pageviews of each of the last thirty minutes. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @return ApiResponse&lt;AnalyticsRealtime&gt;
    * @throws ApiException if fails to make API call
    */
@@ -198,7 +198,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the visitors active right now
    * Sessions active in the last five minutes, the pages they are on, and the pageviews of each of the last thirty minutes. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AnalyticsRealtime&gt;
    * @throws ApiException if fails to make API call
@@ -281,7 +281,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website split by one dimension
    * The values of one dimension — pages, sources, campaigns, countries, browsers, … — largest first, each with its key figures. Rows of the PATH dimension also carry entrances, exits and time on the page. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param dimension Dimension the figures are split by (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
@@ -298,7 +298,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website split by one dimension
    * The values of one dimension — pages, sources, campaigns, countries, browsers, … — largest first, each with its key figures. Rows of the PATH dimension also carry entrances, exits and time on the page. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param dimension Dimension the figures are split by (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
@@ -317,7 +317,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website split by one dimension
    * The values of one dimension — pages, sources, campaigns, countries, browsers, … — largest first, each with its key figures. Rows of the PATH dimension also carry entrances, exits and time on the page. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param dimension Dimension the figures are split by (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
@@ -334,7 +334,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website split by one dimension
    * The values of one dimension — pages, sources, campaigns, countries, browsers, … — largest first, each with its key figures. Rows of the PATH dimension also carry entrances, exits and time on the page. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param dimension Dimension the figures are split by (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
@@ -460,7 +460,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the conversions of every goal of a website
    * For each goal of the website the sessions that reached it, the conversion rate and the revenue of those sessions per currency. Revenue is left out when a filter is set. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -475,7 +475,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the conversions of every goal of a website
    * For each goal of the website the sessions that reached it, the conversion rate and the revenue of those sessions per currency. Revenue is left out when a filter is set. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -492,7 +492,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the conversions of every goal of a website
    * For each goal of the website the sessions that reached it, the conversion rate and the revenue of those sessions per currency. Revenue is left out when a filter is set. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -507,7 +507,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the conversions of every goal of a website
    * For each goal of the website the sessions that reached it, the conversion rate and the revenue of those sessions per currency. Revenue is left out when a filter is set. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -623,7 +623,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website for a time range and the period before it
    * Pageviews, sessions, visitors, events, bounces and engaged time of the range, and the same figures for the comparison period: a range that starts at midnight in the website&#39;s time zone moves back by as many calendar days as it covers and keeps its local times (today until now is compared with yesterday until the same time), any other range moves back by its own length. Without a filter the figures come from the aggregates and reach back as far as aggregates are kept; with a filter they are counted from the stored sessions and events and reach back as far as those are kept. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -637,7 +637,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website for a time range and the period before it
    * Pageviews, sessions, visitors, events, bounces and engaged time of the range, and the same figures for the comparison period: a range that starts at midnight in the website&#39;s time zone moves back by as many calendar days as it covers and keeps its local times (today until now is compared with yesterday until the same time), any other range moves back by its own length. Without a filter the figures come from the aggregates and reach back as far as aggregates are kept; with a filter they are counted from the stored sessions and events and reach back as far as those are kept. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -653,7 +653,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website for a time range and the period before it
    * Pageviews, sessions, visitors, events, bounces and engaged time of the range, and the same figures for the comparison period: a range that starts at midnight in the website&#39;s time zone moves back by as many calendar days as it covers and keeps its local times (today until now is compared with yesterday until the same time), any other range moves back by its own length. Without a filter the figures come from the aggregates and reach back as far as aggregates are kept; with a filter they are counted from the stored sessions and events and reach back as far as those are kept. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -667,7 +667,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website for a time range and the period before it
    * Pageviews, sessions, visitors, events, bounces and engaged time of the range, and the same figures for the comparison period: a range that starts at midnight in the website&#39;s time zone moves back by as many calendar days as it covers and keeps its local times (today until now is compared with yesterday until the same time), any other range moves back by its own length. Without a filter the figures come from the aggregates and reach back as far as aggregates are kept; with a filter they are counted from the stored sessions and events and reach back as far as those are kept. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param filter Filter written as &#x60;dimension:operator:value&#x60;, for example &#x60;PATH:STARTS_WITH:/blog&#x60; or &#x60;COUNTRY:IS:DE&#x60;; the parameter may be repeated. Filters on different dimensions must all match, filters on the same dimension are alternatives. Dimensions are those of StatsDimensionEnumV1, operators those of StatsFilterOperatorEnumV1.  (optional)
@@ -780,7 +780,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website per hour or per day
    * One point per hour or per day of the range, empty buckets included as zero. Days start at midnight in the time zone of the website. Without a granularity, ranges up to three days come per hour and longer ones per day; a series has at most 1,000 points. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param granularity Size of one point of the series; without it, ranges up to three days come per hour and longer ones per day (optional)
@@ -795,7 +795,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website per hour or per day
    * One point per hour or per day of the range, empty buckets included as zero. Days start at midnight in the time zone of the website. Without a granularity, ranges up to three days come per hour and longer ones per day; a series has at most 1,000 points. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param granularity Size of one point of the series; without it, ranges up to three days come per hour and longer ones per day (optional)
@@ -812,7 +812,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website per hour or per day
    * One point per hour or per day of the range, empty buckets included as zero. Days start at midnight in the time zone of the website. Without a granularity, ranges up to three days come per hour and longer ones per day; a series has at most 1,000 points. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param granularity Size of one point of the series; without it, ranges up to three days come per hour and longer ones per day (optional)
@@ -827,7 +827,7 @@ public class AnalyticsWebsitesApi {
   /**
    * Returns the key figures of a website per hour or per day
    * One point per hour or per day of the range, empty buckets included as zero. Days start at midnight in the time zone of the website. Without a granularity, ranges up to three days come per hour and longer ones per day; a series has at most 1,000 points. 
-   * @param websiteId Id of the website, as listed by GET /websites (required)
+   * @param websiteId Id of the website, shown in the website settings next to the site key and listed by getWebsitesV2 (required)
    * @param from Start of the range, inclusive, as an ISO 8601 timestamp in UTC. A start inside an hour, or for ranges longer than 72 hours inside a day of the website&#39;s time zone, moves forward to the next full hour or midnight; the response names the range that was used (required)
    * @param to End of the range, exclusive, as an ISO 8601 timestamp in UTC (required)
    * @param granularity Size of one point of the series; without it, ranges up to three days come per hour and longer ones per day (optional)
@@ -942,7 +942,7 @@ public class AnalyticsWebsitesApi {
 
   /**
    * Lists the websites of a project
-   * Every website of the project, oldest first, with the id the statistics endpoints take. Same as getWebsitesV1, but names its project in the path, so a key of an agency can list the websites of each client project it reaches. A key of a project uses its own project id. 
+   * Every website of the project, oldest first, with the id the statistics endpoints take. A key of an agency can list the websites of each client project it reaches; a key of a project uses its own project id. 
    * @param projectId Id of the project (required)
    * @param page Zero-based page index (optional, default to 0)
    * @param pageSize Number of entries per page (optional, default to 100)
@@ -955,7 +955,7 @@ public class AnalyticsWebsitesApi {
 
   /**
    * Lists the websites of a project
-   * Every website of the project, oldest first, with the id the statistics endpoints take. Same as getWebsitesV1, but names its project in the path, so a key of an agency can list the websites of each client project it reaches. A key of a project uses its own project id. 
+   * Every website of the project, oldest first, with the id the statistics endpoints take. A key of an agency can list the websites of each client project it reaches; a key of a project uses its own project id. 
    * @param projectId Id of the project (required)
    * @param page Zero-based page index (optional, default to 0)
    * @param pageSize Number of entries per page (optional, default to 100)
@@ -970,7 +970,7 @@ public class AnalyticsWebsitesApi {
 
   /**
    * Lists the websites of a project
-   * Every website of the project, oldest first, with the id the statistics endpoints take. Same as getWebsitesV1, but names its project in the path, so a key of an agency can list the websites of each client project it reaches. A key of a project uses its own project id. 
+   * Every website of the project, oldest first, with the id the statistics endpoints take. A key of an agency can list the websites of each client project it reaches; a key of a project uses its own project id. 
    * @param projectId Id of the project (required)
    * @param page Zero-based page index (optional, default to 0)
    * @param pageSize Number of entries per page (optional, default to 100)
@@ -983,7 +983,7 @@ public class AnalyticsWebsitesApi {
 
   /**
    * Lists the websites of a project
-   * Every website of the project, oldest first, with the id the statistics endpoints take. Same as getWebsitesV1, but names its project in the path, so a key of an agency can list the websites of each client project it reaches. A key of a project uses its own project id. 
+   * Every website of the project, oldest first, with the id the statistics endpoints take. A key of an agency can list the websites of each client project it reaches; a key of a project uses its own project id. 
    * @param projectId Id of the project (required)
    * @param page Zero-based page index (optional, default to 0)
    * @param pageSize Number of entries per page (optional, default to 100)
