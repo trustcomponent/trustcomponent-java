@@ -239,7 +239,7 @@ public class CaptchaVerificationsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -250,7 +250,7 @@ public class CaptchaVerificationsApi {
   private HttpRequest.Builder getResultRequestBuilder(UUID verificationId, Boolean clientFailover, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'verificationId' is set
     if (verificationId == null) {
-      throw new ApiException(400, "Missing the required parameter 'verificationId' when calling getResult");
+      throw new IllegalArgumentException("Missing the required parameter 'verificationId' when calling getResult");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();

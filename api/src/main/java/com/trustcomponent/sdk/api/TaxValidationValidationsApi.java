@@ -241,7 +241,7 @@ public class TaxValidationValidationsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -252,11 +252,11 @@ public class TaxValidationValidationsApi {
   private HttpRequest.Builder createValidationRequestBuilder(UUID projectId, TaxValidationValidationCreateParams taxValidationValidationCreateParams, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
-      throw new ApiException(400, "Missing the required parameter 'projectId' when calling createValidation");
+      throw new IllegalArgumentException("Missing the required parameter 'projectId' when calling createValidation");
     }
     // verify the required parameter 'taxValidationValidationCreateParams' is set
     if (taxValidationValidationCreateParams == null) {
-      throw new ApiException(400, "Missing the required parameter 'taxValidationValidationCreateParams' when calling createValidation");
+      throw new IllegalArgumentException("Missing the required parameter 'taxValidationValidationCreateParams' when calling createValidation");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -373,7 +373,7 @@ public class TaxValidationValidationsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -384,11 +384,11 @@ public class TaxValidationValidationsApi {
   private HttpRequest.Builder createValidationBatchRequestBuilder(UUID projectId, TaxValidationValidationBatchCreateParams taxValidationValidationBatchCreateParams, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
-      throw new ApiException(400, "Missing the required parameter 'projectId' when calling createValidationBatch");
+      throw new IllegalArgumentException("Missing the required parameter 'projectId' when calling createValidationBatch");
     }
     // verify the required parameter 'taxValidationValidationBatchCreateParams' is set
     if (taxValidationValidationBatchCreateParams == null) {
-      throw new ApiException(400, "Missing the required parameter 'taxValidationValidationBatchCreateParams' when calling createValidationBatch");
+      throw new IllegalArgumentException("Missing the required parameter 'taxValidationValidationBatchCreateParams' when calling createValidationBatch");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();

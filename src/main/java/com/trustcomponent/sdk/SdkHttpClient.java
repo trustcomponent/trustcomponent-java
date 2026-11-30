@@ -6,11 +6,15 @@ import com.trustcomponent.sdk.exception.TrustComponentException;
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLParameters;
+import javax.net.ssl.SSLSession;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.Authenticator;
 import java.net.CookieHandler;
 import java.net.ProxySelector;
+import java.net.URI;
+import java.net.http.HttpHeaders;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -61,7 +65,7 @@ final class SdkHttpClient extends HttpClient {
         for (int attempt = 0; ; attempt++) {
             HttpResponse<T> response;
             try {
-                response = delegate.send(request, handler);
+                response = buffered(delegate.send(request, handler));
             } catch (IOException e) {
                 if (attempt < maxRetries) {
                     Thread.sleep(backoffMs(attempt));
@@ -113,6 +117,27 @@ final class SdkHttpClient extends HttpClient {
         request.version().ifPresent(copy::version);
         request.headers().map().forEach((name, values) -> values.forEach(value -> copy.header(name, value)));
         return copy.header(IDEMPOTENCY_KEY, UUID.randomUUID().toString()).build();
+    }
+
+    // Read here, so a connection lost in the middle of the answer is retried like one lost before it.
+    @SuppressWarnings("unchecked")
+    private static <T> HttpResponse<T> buffered(HttpResponse<T> response) throws IOException {
+        if (response.statusCode() / 100 != 2 || !(response.body() instanceof InputStream)) return response;
+        byte[] body;
+        try (InputStream in = (InputStream) response.body()) {
+            body = in.readAllBytes();
+        }
+        T bufferedBody = (T) new ByteArrayInputStream(body);
+        return new HttpResponse<T>() {
+            @Override public int statusCode() { return response.statusCode(); }
+            @Override public HttpRequest request() { return response.request(); }
+            @Override public Optional<HttpResponse<T>> previousResponse() { return response.previousResponse(); }
+            @Override public HttpHeaders headers() { return response.headers(); }
+            @Override public T body() { return bufferedBody; }
+            @Override public Optional<SSLSession> sslSession() { return response.sslSession(); }
+            @Override public URI uri() { return response.uri(); }
+            @Override public HttpClient.Version version() { return response.version(); }
+        };
     }
 
     private static long backoffMs(int attempt) {

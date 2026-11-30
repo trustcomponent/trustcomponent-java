@@ -60,7 +60,7 @@ public class PlatformEventOrigin {
   }
 
   /**
-   * Product area that recorded the event
+   * Module or platform area that recorded the event
    * @return namespace
    */
   

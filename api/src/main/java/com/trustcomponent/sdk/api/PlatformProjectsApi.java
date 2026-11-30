@@ -238,7 +238,7 @@ public class PlatformProjectsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();

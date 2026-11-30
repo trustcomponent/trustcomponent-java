@@ -62,7 +62,7 @@ public final class TrustComponentBuilder {
     /** Logs a warning once per deprecated operation; off for quiet logs. */
     public TrustComponentBuilder deprecationWarnings(boolean enabled) { this.deprecationWarnings = enabled; return this; }
 
-    /** Name and version of the plugin or product built on the SDK, e.g. {@code wordpress-plugin/1.2.0}. */
+    /** Name and version of the plugin or application built on the SDK, e.g. {@code wordpress-plugin/1.2.0}. */
     public TrustComponentBuilder integration(String integration) { this.integration = integration; return this; }
 
     public TrustComponentBuilder logger(Consumer<String> logger) { this.logger = logger; return this; }

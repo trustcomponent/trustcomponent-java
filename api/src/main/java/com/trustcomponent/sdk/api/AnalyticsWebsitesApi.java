@@ -243,7 +243,7 @@ public class AnalyticsWebsitesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -254,7 +254,7 @@ public class AnalyticsWebsitesApi {
   private HttpRequest.Builder getWebsiteRealtimeRequestBuilder(UUID websiteId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'websiteId' is set
     if (websiteId == null) {
-      throw new ApiException(400, "Missing the required parameter 'websiteId' when calling getWebsiteRealtime");
+      throw new IllegalArgumentException("Missing the required parameter 'websiteId' when calling getWebsiteRealtime");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -385,7 +385,7 @@ public class AnalyticsWebsitesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -396,19 +396,19 @@ public class AnalyticsWebsitesApi {
   private HttpRequest.Builder getWebsiteStatsBreakdownsRequestBuilder(UUID websiteId, AnalyticsStatsDimensionEnum dimension, String from, String to, List<String> filter, Integer page, Integer pageSize, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'websiteId' is set
     if (websiteId == null) {
-      throw new ApiException(400, "Missing the required parameter 'websiteId' when calling getWebsiteStatsBreakdowns");
+      throw new IllegalArgumentException("Missing the required parameter 'websiteId' when calling getWebsiteStatsBreakdowns");
     }
     // verify the required parameter 'dimension' is set
     if (dimension == null) {
-      throw new ApiException(400, "Missing the required parameter 'dimension' when calling getWebsiteStatsBreakdowns");
+      throw new IllegalArgumentException("Missing the required parameter 'dimension' when calling getWebsiteStatsBreakdowns");
     }
     // verify the required parameter 'from' is set
     if (from == null) {
-      throw new ApiException(400, "Missing the required parameter 'from' when calling getWebsiteStatsBreakdowns");
+      throw new IllegalArgumentException("Missing the required parameter 'from' when calling getWebsiteStatsBreakdowns");
     }
     // verify the required parameter 'to' is set
     if (to == null) {
-      throw new ApiException(400, "Missing the required parameter 'to' when calling getWebsiteStatsBreakdowns");
+      throw new IllegalArgumentException("Missing the required parameter 'to' when calling getWebsiteStatsBreakdowns");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -556,7 +556,7 @@ public class AnalyticsWebsitesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -567,15 +567,15 @@ public class AnalyticsWebsitesApi {
   private HttpRequest.Builder getWebsiteStatsConversionsRequestBuilder(UUID websiteId, String from, String to, List<String> filter, AnalyticsStatsFilterMatchModeEnum filterMatchMode, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'websiteId' is set
     if (websiteId == null) {
-      throw new ApiException(400, "Missing the required parameter 'websiteId' when calling getWebsiteStatsConversions");
+      throw new IllegalArgumentException("Missing the required parameter 'websiteId' when calling getWebsiteStatsConversions");
     }
     // verify the required parameter 'from' is set
     if (from == null) {
-      throw new ApiException(400, "Missing the required parameter 'from' when calling getWebsiteStatsConversions");
+      throw new IllegalArgumentException("Missing the required parameter 'from' when calling getWebsiteStatsConversions");
     }
     // verify the required parameter 'to' is set
     if (to == null) {
-      throw new ApiException(400, "Missing the required parameter 'to' when calling getWebsiteStatsConversions");
+      throw new IllegalArgumentException("Missing the required parameter 'to' when calling getWebsiteStatsConversions");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -715,7 +715,7 @@ public class AnalyticsWebsitesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -726,15 +726,15 @@ public class AnalyticsWebsitesApi {
   private HttpRequest.Builder getWebsiteStatsOverviewRequestBuilder(UUID websiteId, String from, String to, List<String> filter, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'websiteId' is set
     if (websiteId == null) {
-      throw new ApiException(400, "Missing the required parameter 'websiteId' when calling getWebsiteStatsOverview");
+      throw new IllegalArgumentException("Missing the required parameter 'websiteId' when calling getWebsiteStatsOverview");
     }
     // verify the required parameter 'from' is set
     if (from == null) {
-      throw new ApiException(400, "Missing the required parameter 'from' when calling getWebsiteStatsOverview");
+      throw new IllegalArgumentException("Missing the required parameter 'from' when calling getWebsiteStatsOverview");
     }
     // verify the required parameter 'to' is set
     if (to == null) {
-      throw new ApiException(400, "Missing the required parameter 'to' when calling getWebsiteStatsOverview");
+      throw new IllegalArgumentException("Missing the required parameter 'to' when calling getWebsiteStatsOverview");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -876,7 +876,7 @@ public class AnalyticsWebsitesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -887,15 +887,15 @@ public class AnalyticsWebsitesApi {
   private HttpRequest.Builder getWebsiteStatsTimeseriesRequestBuilder(UUID websiteId, String from, String to, AnalyticsStatsGranularityEnum granularity, List<String> filter, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'websiteId' is set
     if (websiteId == null) {
-      throw new ApiException(400, "Missing the required parameter 'websiteId' when calling getWebsiteStatsTimeseries");
+      throw new IllegalArgumentException("Missing the required parameter 'websiteId' when calling getWebsiteStatsTimeseries");
     }
     // verify the required parameter 'from' is set
     if (from == null) {
-      throw new ApiException(400, "Missing the required parameter 'from' when calling getWebsiteStatsTimeseries");
+      throw new IllegalArgumentException("Missing the required parameter 'from' when calling getWebsiteStatsTimeseries");
     }
     // verify the required parameter 'to' is set
     if (to == null) {
-      throw new ApiException(400, "Missing the required parameter 'to' when calling getWebsiteStatsTimeseries");
+      throw new IllegalArgumentException("Missing the required parameter 'to' when calling getWebsiteStatsTimeseries");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1031,7 +1031,7 @@ public class AnalyticsWebsitesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -1042,7 +1042,7 @@ public class AnalyticsWebsitesApi {
   private HttpRequest.Builder getWebsitesRequestBuilder(UUID projectId, Integer page, Integer pageSize, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
-      throw new ApiException(400, "Missing the required parameter 'projectId' when calling getWebsites");
+      throw new IllegalArgumentException("Missing the required parameter 'projectId' when calling getWebsites");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();

@@ -154,7 +154,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a time range
-   * Returns the audit log events of the project or organization the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
+   * Returns the audit log events of the project or agency the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
    * @param cursor Position to continue after, taken from &#x60;nextCursor&#x60; of the previous response. When set, &#x60;page&#x60; is ignored. (optional)
@@ -169,7 +169,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a time range
-   * Returns the audit log events of the project or organization the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
+   * Returns the audit log events of the project or agency the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
    * @param cursor Position to continue after, taken from &#x60;nextCursor&#x60; of the previous response. When set, &#x60;page&#x60; is ignored. (optional)
@@ -186,7 +186,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a time range
-   * Returns the audit log events of the project or organization the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
+   * Returns the audit log events of the project or agency the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
    * @param cursor Position to continue after, taken from &#x60;nextCursor&#x60; of the previous response. When set, &#x60;page&#x60; is ignored. (optional)
@@ -201,7 +201,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a time range
-   * Returns the audit log events of the project or organization the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
+   * Returns the audit log events of the project or agency the API key belongs to, newest first. Events older than the audit log retention of your plan are not returned. To read a time range completely, keep &#x60;from&#x60; and &#x60;to&#x60; fixed and pass the &#x60;nextCursor&#x60; of each response as &#x60;cursor&#x60; of the next request until &#x60;nextCursor&#x60; is null. Paging with &#x60;page&#x60; still works but shifts when new events arrive during the read. 
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
    * @param cursor Position to continue after, taken from &#x60;nextCursor&#x60; of the previous response. When set, &#x60;page&#x60; is ignored. (optional)
@@ -251,7 +251,7 @@ public class PlatformEventsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -407,7 +407,7 @@ public class PlatformEventsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -418,7 +418,7 @@ public class PlatformEventsApi {
   private HttpRequest.Builder getEventsOfAgencyRequestBuilder(UUID agencyId, String from, String to, String cursor, Integer page, Integer pageSize, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'agencyId' is set
     if (agencyId == null) {
-      throw new ApiException(400, "Missing the required parameter 'agencyId' when calling getEventsOfAgency");
+      throw new IllegalArgumentException("Missing the required parameter 'agencyId' when calling getEventsOfAgency");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -467,7 +467,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a project
-   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. Paging works as in getEventsV1. 
+   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. The audit log stays readable while the project is locked. Paging works as in getEventsV1. 
    * @param projectId Id of the project (required)
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
@@ -483,7 +483,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a project
-   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. Paging works as in getEventsV1. 
+   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. The audit log stays readable while the project is locked. Paging works as in getEventsV1. 
    * @param projectId Id of the project (required)
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
@@ -501,7 +501,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a project
-   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. Paging works as in getEventsV1. 
+   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. The audit log stays readable while the project is locked. Paging works as in getEventsV1. 
    * @param projectId Id of the project (required)
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
@@ -517,7 +517,7 @@ public class PlatformEventsApi {
 
   /**
    * Returns the audit log events of a project
-   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. Paging works as in getEventsV1. 
+   * Returns the audit log events of the project and of all its modules, newest first, within the audit log retention of the project&#39;s plan. A key of a project reads its own project; a key of an agency reads every client project it reaches on which it holds the Auditor role. The audit log stays readable while the project is locked. Paging works as in getEventsV1. 
    * @param projectId Id of the project (required)
    * @param from Start of the time range (inclusive), ISO 8601 in UTC. Defaults to 24 hours before &#x60;to&#x60;. (optional)
    * @param to End of the time range (inclusive), ISO 8601 in UTC. Defaults to now. (optional)
@@ -568,7 +568,7 @@ public class PlatformEventsApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -579,7 +579,7 @@ public class PlatformEventsApi {
   private HttpRequest.Builder getEventsOfProjectRequestBuilder(UUID projectId, String from, String to, String cursor, Integer page, Integer pageSize, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
-      throw new ApiException(400, "Missing the required parameter 'projectId' when calling getEventsOfProject");
+      throw new IllegalArgumentException("Missing the required parameter 'projectId' when calling getEventsOfProject");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();

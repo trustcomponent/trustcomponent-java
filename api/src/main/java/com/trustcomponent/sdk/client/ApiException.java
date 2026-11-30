@@ -6,8 +6,9 @@ import com.trustcomponent.sdk.exception.TrustComponentException;
 import java.net.http.HttpHeaders;
 
 
-// Error statuses already arrive as typed TrustComponentExceptions from SdkHttpClient, so what is left here (an interrupted
-// wait, an unreadable body) is unchecked and never forces a caller to declare an exception.
+// Error statuses already arrive as typed TrustComponentExceptions from SdkHttpClient and an unreadable answer as a
+// ConnectionException, so what is left here (an interrupted wait, a missing required argument) is unchecked and never
+// forces a caller to declare an exception.
 public class ApiException extends TrustComponentException {
     private static final long serialVersionUID = 1L;
 

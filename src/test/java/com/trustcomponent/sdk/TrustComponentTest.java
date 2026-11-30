@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpServer;
 import com.trustcomponent.sdk.exception.TrustComponentException;
 import com.trustcomponent.sdk.model.TaxValidationValidationCreateParams;
 import com.trustcomponent.sdk.exception.ConflictException;
+import com.trustcomponent.sdk.exception.ConnectionException;
 import com.trustcomponent.sdk.exception.LockedException;
 import com.trustcomponent.sdk.exception.NotFoundException;
 import com.trustcomponent.sdk.exception.OperationRetiredException;
@@ -14,6 +15,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -22,8 +26,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+import javax.net.ssl.SSLException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -127,10 +135,47 @@ class TrustComponentTest {
     }
 
     @Test
-    void anUnreadableResultIsAnUncheckedSdkException() throws Exception {
-        TrustComponent tc = client(new Answer(200, Map.of("Content-Type", "application/json"), "{not json"));
-        TrustComponentException e = assertThrows(TrustComponentException.class, () -> tc.captcha().getVerificationResult(token(false)));
+    void anUnreadableResultIsAConnectionExceptionAndNotRetried() throws Exception {
+        TrustComponent tc = client(new Answer(200, Map.of("Content-Type", "application/json"), "<html>proxy login</html>"), ok(Map.of()));
+        ConnectionException e = assertThrows(ConnectionException.class, () -> tc.captcha().getVerificationResult(token(false)));
         assertEquals(0, e.getStatus());
+        assertNotNull(e.getCause());
+        assertEquals(1, requests.size());
+    }
+
+    @Test
+    void aTlsFailureIsRetriedAndThenAConnectionExceptionWithTheOriginalAsCause() throws Exception {
+        AtomicInteger accepted = new AtomicInteger();
+        try (ServerSocket plain = new ServerSocket(0, 0, InetAddress.getLoopbackAddress())) {
+            Thread fake = new Thread(() -> {
+                while (true) {
+                    try (Socket socket = plain.accept()) {
+                        accepted.incrementAndGet();
+                        socket.getInputStream().read(new byte[1024]);
+                        socket.getOutputStream().write("HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
+                    } catch (IOException closed) {
+                        return;
+                    }
+                }
+            });
+            fake.setDaemon(true);
+            fake.start();
+            TrustComponent tc = TrustComponent.builder("ak_test").host("https://127.0.0.1:" + plain.getLocalPort()).maxRetries(1).build();
+            ConnectionException e = assertThrows(ConnectionException.class, () -> tc.captcha().verifications().getResult(UUID.fromString(ID), null));
+            assertInstanceOf(SSLException.class, e.getCause());
+            assertEquals(2, accepted.get());
+        }
+    }
+
+    @Test
+    void anUnreachableHostIsAConnectionException() throws Exception {
+        int port;
+        try (ServerSocket socket = new ServerSocket(0, 0, InetAddress.getLoopbackAddress())) {
+            port = socket.getLocalPort();
+        }
+        TrustComponent tc = TrustComponent.builder("ak_test").host("http://127.0.0.1:" + port).maxRetries(0).build();
+        ConnectionException e = assertThrows(ConnectionException.class, () -> tc.captcha().verifications().getResult(UUID.fromString(ID), null));
+        assertInstanceOf(IOException.class, e.getCause());
     }
 
     @Test

@@ -240,7 +240,7 @@ public class TaxValidationSchedulesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -251,11 +251,11 @@ public class TaxValidationSchedulesApi {
   private HttpRequest.Builder createScheduleRequestBuilder(UUID projectId, TaxValidationScheduleCreateParams taxValidationScheduleCreateParams, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectId' is set
     if (projectId == null) {
-      throw new ApiException(400, "Missing the required parameter 'projectId' when calling createSchedule");
+      throw new IllegalArgumentException("Missing the required parameter 'projectId' when calling createSchedule");
     }
     // verify the required parameter 'taxValidationScheduleCreateParams' is set
     if (taxValidationScheduleCreateParams == null) {
-      throw new ApiException(400, "Missing the required parameter 'taxValidationScheduleCreateParams' when calling createSchedule");
+      throw new IllegalArgumentException("Missing the required parameter 'taxValidationScheduleCreateParams' when calling createSchedule");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -354,7 +354,7 @@ public class TaxValidationSchedulesApi {
         }
       }
     } catch (IOException e) {
-      throw new ApiException(e);
+      throw new com.trustcomponent.sdk.exception.ConnectionException("TrustComponent API answer could not be read: " + e.getMessage(), e);
     }
     catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -365,7 +365,7 @@ public class TaxValidationSchedulesApi {
   private HttpRequest.Builder deleteScheduleRequestBuilder(UUID scheduleId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'scheduleId' is set
     if (scheduleId == null) {
-      throw new ApiException(400, "Missing the required parameter 'scheduleId' when calling deleteSchedule");
+      throw new IllegalArgumentException("Missing the required parameter 'scheduleId' when calling deleteSchedule");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();

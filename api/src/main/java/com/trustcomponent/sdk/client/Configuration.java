@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 
 
 public class Configuration {
-  public static final String VERSION = "0.0.1-beta.5";
+  public static final String VERSION = "0.0.1-beta.6";
 
   private static final AtomicReference<ApiClient> defaultApiClient = new AtomicReference<>();
   private static volatile Supplier<ApiClient> apiClientFactory = ApiClient::new;
