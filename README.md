@@ -22,6 +22,9 @@ Gradle: `implementation("com.trustcomponent:trustcomponent-java:1.0.0")`
 The widget writes a verification token into your form. One call turns it into the result:
 
 ```java
+import com.trustcomponent.sdk.TrustComponent;
+import com.trustcomponent.sdk.model.CaptchaVerificationResult;
+
 TrustComponent tc = new TrustComponent("ak_…");
 CaptchaVerificationResult result = tc.captcha().getVerificationResult(request.getParameter("tc-verification-token"));
 if (result.isVerificationPassed()) { /* … */ }
@@ -34,6 +37,8 @@ Create the API key (`ak_…`) in the dashboard under the project's API keys, or 
 The client is `module → resource → operation`, with the same names in every language:
 
 ```java
+import com.trustcomponent.sdk.model.TaxValidationValidationCreateParams;
+
 UUID projectId = tc.platform().projects().getProjects(null, null).getContent().get(0).getId();
 tc.analytics().websites().getWebsites(projectId, null, null);
 tc.taxValidation().validations().createValidation(projectId, new TaxValidationValidationCreateParams().countryCode("DE").rawValue("DE811569869"));
@@ -41,7 +46,10 @@ tc.monitoring().monitors().pingHeartbeat(monitorId);
 tc.platform().events().getEventsOfProject(projectId, null, null, null, null, null);
 ```
 
-The full reference of every operation is at https://docs.trustcomponent.com.
+The full reference of every operation is at https://docs.trustcomponent.com/api/overview/. Guides per module:
+[TrustCaptcha](https://docs.trustcomponent.com/captcha/server/overview/), [TrustAnalytics](https://docs.trustcomponent.com/api/analytics/),
+[TrustMonitoring](https://docs.trustcomponent.com/api/monitoring/), [Trust VAT Checker](https://docs.trustcomponent.com/api/tax-validation/) (`taxValidation` in the client),
+[platform](https://docs.trustcomponent.com/api/platform/). Changes of every release: https://docs.trustcomponent.com/api/release-notes/.
 
 ## Configuration
 
@@ -51,14 +59,15 @@ TrustComponent tc = TrustComponent.builder("ak_…")
         .build();
 ```
 
-Options: `host`, `connectTimeout`, `timeout`, `proxy`, `maxRetries`, `deprecationWarnings`, `integration`, `logger`.
+Options: `host`, `connectTimeout`, `timeout`, `proxy` (url, host and port, or a `ProxySelector`), `proxyAuthentication`, `maxRetries`, `deprecationWarnings`, `integration`, `logger`.
 
 The SDK retries only what the API reserves for retries: `429` with `Retry-After`, `502`, `503`, `504` and a lost
 connection (2 retries by default). When the API marks an operation as deprecated, it logs one warning per operation.
 
 Every write (`POST`, `PUT`, `PATCH`, `DELETE`) carries an `Idempotency-Key`, a new one per call and the same one on each of
-its retries, so a retry after a lost answer never creates or deletes twice; a repeated answer carries
-`Idempotent-Replayed: true`. Pass your own key to make a call idempotent beyond one process, e.g. with your order number:
+its retries. The VAT Checker answers a retried write with the stored first answer (`Idempotent-Replayed: true`), so a retry
+after a lost answer never creates or deletes twice; a server event batch is deduplicated by the id of each event, and a
+repeated heartbeat ping does no harm. Pass your own key to make a call idempotent beyond one process, e.g. with your order number:
 `createValidation(projectId, params, Map.of("Idempotency-Key", "order-4711"))`.
 Every request names the SDK in `User-Agent` and `TrustComponent-Sdk`, together with the integration you set.
 
@@ -69,10 +78,17 @@ Every error is the unchecked `com.trustcomponent.sdk.exception.TrustComponentExc
 `ConnectionException` means no usable answer arrived (timeout, DNS, connection refused, TLS failure, or an answer that is not one of the API, e.g. the page of a proxy); the original exception is `getCause()`.
 
 ```java
+import com.trustcomponent.sdk.exception.ConnectionException;
+import com.trustcomponent.sdk.exception.ServerException;
+import com.trustcomponent.sdk.exception.TrustComponentException;
+
 try {
-    tc.captcha().getVerificationResult(token);
-} catch (NotFoundException e) {
-    // e.getStatus(), e.getCode()
+    CaptchaVerificationResult result = tc.captcha().getVerificationResult(token);
+    // evaluate the result
+} catch (ConnectionException | ServerException e) {
+    // TrustCaptcha unreachable: apply your failover decision
+} catch (TrustComponentException e) {
+    // not verified: reject (e.getStatus() and e.getCode() tell why)
 }
 ```
 
