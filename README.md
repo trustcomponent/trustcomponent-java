@@ -11,11 +11,11 @@ Requires Java 11 or newer; works from Kotlin, Groovy and Scala.
 <dependency>
     <groupId>com.trustcomponent</groupId>
     <artifactId>trustcomponent-java</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.trustcomponent:trustcomponent-java:1.0.0")`
+Gradle: `implementation("com.trustcomponent:trustcomponent-java:1.0.1")`
 
 ## Check a TrustCaptcha result
 
